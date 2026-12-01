@@ -406,7 +406,10 @@ table.ed td.ed-tarea{min-width:240px}
   <header class="masthead">
     <div>
       <div class="eyebrow">Fitness Para Todos</div>
-      <h1 class="mark">Cronovisor</h1>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <h1 class="mark">Cronovisor</h1>
+
+      </div>
     </div>
     <div class="marca-pf">
       <span class="pf">Planet Fitness</span>
@@ -533,8 +536,13 @@ table.ed td.ed-tarea{min-width:240px}
 
 <script>
 const PLANTILLA = (() => {
-  const m = document.documentElement.outerHTML.match(/<body[^>]*>([\s\S]*)<\/body>/i);
-  return m ? m[1] : "";
+  // Si el documento llega sin <head> propio, el navegador deja título, fuentes y
+  // estilos dentro del cuerpo; CABEZA ya los recoge, así que aquí se descartan para
+  // que no salgan dos veces en el documento guardado.
+  const cuerpo = document.body.cloneNode(true);
+  cuerpo.querySelectorAll('title, link[href*="fonts.g"], #estilos-cronovisor')
+        .forEach(n => n.remove());
+  return cuerpo.innerHTML;
 })();
 
 /* ==========================================================================
@@ -542,7 +550,7 @@ const PLANTILLA = (() => {
    ========================================================================== */
 /* ===== DATOS INICIO ===== */
 // Fecha de la última edición. La escribe el portal al guardar.
-const LECTURA = "2026-09-03";
+const LECTURA = "2026-12-01";
 
 // "Hoy" se calcula en el navegador de quien abre la página, no se congela con los datos:
 // así el contador de días, la línea de HOY y la semana en curso siempre son del día real.
@@ -646,10 +654,7 @@ const CAPTURA = {
   "PLAZA LAURELES, LEON GTO": { apertura:"2026-11-28", t:{"t12":["2026-11-28","2026-11-28",false]}, i:{} },
   "CHEDRAUI MISION DE LAS FLORES": { apertura:"2026-12-05", t:{"t12":["2026-12-05","2026-12-05",false]}, i:{} },
   "HIPER ECHEVERRIA, SALTILLO": { apertura:"2026-12-05", t:{"t12":["2026-12-05","2026-12-05",false]}, i:{} },
-  "PASEO LA FE, NL": { apertura:null, t:{}, i:{} },
-  "ELEVA INSURGENTES TBC": { apertura:"2026-12-05", t:{"t12":["2026-12-05","2026-12-05",false]}, i:{} },
-  "CASA BLANCA, NL": { apertura:"2026-12-05", t:{"t12":["2026-12-05","2026-12-05",false]}, i:{} },
-  "SENDERO DIVISORIO": { apertura:null, t:{}, i:{} }
+  "CASA BLANCA, NL": { apertura:"2026-12-05", t:{"t12":["2026-12-05","2026-12-05",false]}, i:{} }
 };
 
 /* Catálogo de clubes — controla cuáles aparecen en la vista.
@@ -668,15 +673,10 @@ const CLUBES_CFG = [
   { nombre:"PLAZA LAURELES, LEON GTO",      estado:"activo" },
   { nombre:"CHEDRAUI MISION DE LAS FLORES", estado:"activo" },
   { nombre:"HIPER ECHEVERRIA, SALTILLO",    estado:"activo" },
-  { nombre:"PASEO LA FE, NL",               estado:"activo" },
-  { nombre:"ELEVA INSURGENTES TBC",         estado:"activo" },
-  { nombre:"CASA BLANCA, NL",               estado:"activo" },
-  { nombre:"SENDERO DIVISORIO",             estado:"pausado" }
+  { nombre:"CASA BLANCA, NL",               estado:"activo" }
 ];
 
-const AVISOS = [
-  ["brecha", "<b>Paseo La Fe</b> no tiene fecha de apertura. Sin ella queda al final del panorama y nadie puede planear hacia atrás."]
-];
+const AVISOS = [];
 /* ===== DATOS FIN ===== */
 
 /* ==========================================================================
